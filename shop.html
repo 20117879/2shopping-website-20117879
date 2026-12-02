@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Shopping Website - Shop</title>
+
+    <link rel="stylesheet" href="css/lightgallery-bundle.min.css">
+
+    <script src="js/lightgallery/lightgallery.min.js"></script>
+    <script src="js/lightgallery/lg-thumbnail.min.js"></script>
+    <script src="js/lightgallery/lg-zoom.min.js"></script>
+    <script src="js/lightgallery/lg-fullscreen.min.js"></script>
+
+
+    <link rel="stylesheet" href="css/style.css">
+
+    
+
+<body>
+ <div id="container">
+
+    <nav class="default">
+        <ul>
+            <li class="flex-item"><a class="nav" href="index.html">Home</a></li>
+            <li class="flex-item"><a class="nav" id="page-active" href="shop.html">Shop</a></li>
+            <li class="flex-item"><a class="nav" href="about.html">About</a></li>
+        </ul>
+    </nav>
+
+
+    <div id="search_bar" class="default">
+
+
+        <form>
+
+        <div class="input_field">
+            <input type="text" name="search" id="search" placeholder= "To use filters across all items, leave this field empty and press Search" maxlength="50">
+        </div>
+
+        <div class="max_price">
+            <select id="price_limit" name="price_limit">
+                <option value = "">No price limit</option>
+                <option value = "10_euro">Less than &#8364 10</option>
+                <option value = "20_euro">Less than &#8364 20</option>
+                <option value = "30_euro">Less than &#8364 30</option>
+                <option value = "50_euro">Less than &#8364 50</option>
+                <option value = "70_euro">Less than &#8364 70</option>
+                <option value = "100_euro">Less than &#8364 100</option>
+            </select>
+        </div>
+
+        <div class="search_all_checkbox">
+            <input type="checkbox" id="search_all" name="search_all">
+            <label for="search_all">Display all items</label>
+        </input>
+        </div>
+        
+        <div class="colour_dropdown">
+            <select id="colour_options" name="colour_options">
+                <option value = "">All colours</option>
+                <option value = "white">White ⚪</option>
+                <option value = "black">Black ⚫</option>
+                <option value = "brown">Brown 🟤</option>
+                <option value = "red">Red 🔴</option>
+                <option value = "green">Green 🟢</option>
+                <option value = "yellow">Yellow 🟡</option>
+                <option value = "blue">Blue 🔵</option>
+                <option value = "orange">Orange 🟠</option>
+                <option value = "purple">Purple 🟣</option>
+            </select>
+        </div>
+
+
+            <input type="button" class="summer" id="summer_button" onclick="" value="Summer 🌡">
+        
+            <input type="button" class="winter" id="winter_button" onclick="" value="Winter ❄">
+    
+            
+            <input type="submit" id="search_button" value="Search">
+            
+            <input type="reset" id="cancel_button" value="Cancel" onclick="cancel_input()">
+   
+
+            </form>
+      </div>
+
+ <div class="cards">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.8/handlebars.min.js"></script>
+
+    <script id="shop-template" type="text/x-handlebars-template">
+          {{#if this}}
+             {{#each this}}
+             <div class="card" id="{{name}}_{{colour}}">
+
+                <section>
+                    <img class="product" src="{{image}}" alt="{{name}}">
+                </section>
+
+
+              <div class="info">
+              <h2>{{name}}<hr></h2>
+
+
+              <div class="season">
+                <p>Season: {{season}}</p>
+              </div>
+
+              <div class="colour">
+                <p>
+                    <span class="colour_border" id="{{colour}}">Colour: {{colour}}</span>
+                </p>
+              </div>
+
+
+              <div class="sizes_options">
+                <input type="radio" name="sizes_{{name}}_{{colour}}" id="small_{{name}}_{{colour}}">
+                <label for="small_{{name}}_{{colour}}">Small</label><br>
+
+                 <input type="radio" name="sizes_{{name}}_{{colour}}" id="medium_{{name}}_{{colour}}" checked>
+                <label for="medium_{{name}}_{{colour}}">Medium</label><br>
+
+                <input type="radio" name="sizes_{{name}}_{{colour}}" id="large_{{name}}_{{colour}}">
+                <label for="large_{{name}}_{{colour}}">Large</label>
+
+                <input type="radio" name="sizes_{{name}}_{{colour}}" id="x-large_{{name}}_{{colour}}">
+                <label for="x-large_{{name}}_{{colour}}">X-Large</label><br>
+              </div>
+
+
+              <div class="price">
+                <div id="discount">
+                    <p>{{discount}}</p>
+                </div>
+
+                    <p class="price_border">&#8364 {{price}}</p>
+              </div>
+
+              <div class="quantity">
+                <input type="number" class="items_number" name="quantity" 
+                min="1" max="20" value="1"> 
+                </div>
+              
+              <div class="add_to_cart">
+                <input type="button" class="cart_button"  onclick="count()"
+                 id="cart_{{name}}_{{colour}}"  cursor="pointer" value="Add to cart  &#10143" >
+              </div>
+
+
+             </div>
+
+          </div>
+            {{/each}}
+        {{/if}} 
+    
+    </script>
+
+
+
+
+<!--
+<script id="display_cards" type="text/x-handlebars-template">
+
+    document.querySelector(".cards").textContent = "";
+
+    {{#each this}}
+
+          document.querySelector('.cards').insertAdjacentHTML('beforeend',
+
+      `<div class="card" id="card_${clothes.name}_${clothes.colour}">
+     
+      <section id="gallery">
+        <a href="${clothes.image}" data-lg-size="600-600">  
+            <img class="product" src="${clothes.image}" alt="${clothes.name}" >
+          </a>
+          </section>
+
+    <div class="info">
+      <h2>${clothes.name.charAt(0).toUpperCase() + clothes.name.slice(1)}<hr></h2>
+      
+      <div class="season">
+      <p>Season: ${clothes.season}</p>
+    </div>
+
+      <div class="colour">
+	    <p><span class="colour_border" id="${clothes.colour}">Colour: ${clothes.colour}</span></p>
+    </div>
+
+
+      <div class="sizes_options" >
+      <input type="radio" name="sizes_${clothes.name}_${clothes.colour}" id="small_${clothes.name}_${clothes.colour}">
+      <label for="small_${clothes.name}_${clothes.colour}">Small</label><br>
+
+      <input type="radio" name="sizes_${clothes.name}_${clothes.colour}" id="medium_${clothes.name}_${clothes.colour}" checked>
+      <label for="medium_${clothes.name}_${clothes.colour}">Medium</label><br>
+
+      <input type="radio" name="sizes_${clothes.name}_${clothes.colour}" id="large_${clothes.name}_${clothes.colour}">
+      <label for="large_${clothes.name}_${clothes.colour}">Large</label>
+
+      <input type="radio" name="sizes_${clothes.name}_${clothes.colour}" id="x-large_${clothes.name}_${clothes.colour}">
+      <label for="x-large_${clothes.name}_${clothes.colour}">X-Large</label><br>
+     </div>
+
+
+    
+     <div class="price">  
+
+     <div id="discount">
+     <p>${clothes.discount}</p>
+     </div>
+
+     <p class="price_border">&#8364 ${clothes.price}<p>
+    </div>
+
+      <div class="quantity">
+      <input type="number" class="items_number" name="quantity" min="1" max="20" value="1"> 
+    </div>
+
+      <div class="add_to_cart">
+      <input type="button" class="cart_button"  onclick="count()" id="cart_${clothes.name}_${clothes.colour}"  cursor="pointer" value="Add to cart  &#10143" >
+      </div>
+  {{/each}}
+
+   </div>
+   </div>`) 
+    
+
+    
+</script>
+-->
+
+ </div>
+
+<script src="js/shop_code.js"></script>
+
+    <div class="no_result">
+    </div>      
+    
+    
+    <div id="cart_box" style="display: none">
+        <div id="cart_number"><span id="cart_text">Cart Number: <script>randomize()</script></span></div>
+        <input type="button" id="remove_item" value="Remove item" onclick="count_down()">
+        <input type="button" id="reset_cart" value="Reset cart" onclick="reset_cart()">
+    </div>          
+    <div class="cart_icon" onclick="toggle_cart()">
+        <div><img src="images/icons/shopping_bag_white.png" alt="shopping bag" ></div>  
+        <div id="item_counter"><span id ="counter_text">0</span></div>
+    </div>    
+
+ </div>
+
+
+</body>
+
+</html>
+
